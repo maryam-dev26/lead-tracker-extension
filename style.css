@@ -28,7 +28,7 @@ button {
 }
 
 ul {
-    margin-top: 20;
+    margin-top: 20px;
     list-style: none;
     padding: 0;
 }
@@ -38,7 +38,7 @@ a {
 }
 
 li {
-   margin-top: 5; 
+   margin-top: 5px; 
 }
 
 /*

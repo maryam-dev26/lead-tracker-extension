@@ -11,12 +11,20 @@ if (leadsFromLocalStorage){
     render(myLeads)
 }
 
+function addLead(url){
+    if (myLeads.includes(url)) {
+        console.log("Duplicate not added: " + url)
+        return
+    }
+    myLeads.push(url)
+    localStorage.setItem("myLeads", JSON.stringify(myLeads))
+    render(myLeads)
+}
+
 tabBtn.addEventListener("click", function() {
 //chrome dot tabs, that's a so called API application programming interface.
     chrome.tabs.query({active: true, currentWindow: true}, function(tabs){
-        myLeads.push(tabs[0].url)
-        localStorage.setItem("myLeads", JSON.stringify(myLeads))
-        render(myLeads)
+        addLead(tabs[0].url)
         })   
 })
 
@@ -42,10 +50,8 @@ deleteBtn.addEventListener("dblclick", function () {
 })
 
 inputBtn.addEventListener("click", function(){
-    myLeads.push(inputEl.value)
+    addLead(inputEl.value)
     inputEl.value = ""
-    localStorage.setItem("myLeads", JSON.stringify(myLeads))
-    render(myLeads)
 
     console.log( localStorage.getItem("myLeads") )
 })
