@@ -27,6 +27,12 @@ button {
     color:#5f9341;   
 }
 
+#error-el {
+    color: red;
+    font-size: 12px;
+    margin: 0 0 5px 0;
+}
+
 ul {
     margin-top: 20px;
     list-style: none;

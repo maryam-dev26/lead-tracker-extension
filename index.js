@@ -1,6 +1,7 @@
 let myLeads = []
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
+const errorEl = document.getElementById("error-el")
 const ulEl = document.getElementById("ul-el")
 const deleteBtn = document.getElementById("delete-btn")
 let leadsFromLocalStorage = JSON.parse(localStorage.getItem("myLeads"))
@@ -50,6 +51,11 @@ deleteBtn.addEventListener("dblclick", function () {
 })
 
 inputBtn.addEventListener("click", function(){
+    if (inputEl.value === "") {
+        errorEl.textContent = "Please enter a URL."
+        return
+    }
+    errorEl.textContent = ""
     addLead(inputEl.value)
     inputEl.value = ""
 
