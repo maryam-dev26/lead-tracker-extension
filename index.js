@@ -12,12 +12,42 @@ if (leadsFromLocalStorage){
     render(myLeads)
 }
 
+function normalizeUrl(url) {
+    if(typeof url !== "string"){
+         return ""
+    }
+       
+    let value = url.trim()
+    if(!value){
+        return ""
+    }
+        
+
+    try {
+        const parsed = new URL(value)
+        // If there is no hash or query, the trailing '/' at the end of the pathname can be omitted
+        parsed.pathname = parsed.pathname.replace(/\/+$/, "") || "/"
+        let href = parsed.href
+
+        // remove the trailing '/' if there is no query or hash
+        if (!parsed.search && !parsed.hash) {
+            href = href.replace(/\/+$/, "")
+        }
+        return href
+    } catch (e) {
+        // remove the '/' if the path is a relative path or normal string
+        return value.replace(/\/+$/, "")
+    }
+}
+
 function addLead(url){
-    if (myLeads.includes(url)) {
-        console.log("Duplicate not added: " + url)
+    const cleanUrl = normalizeUrl(url)
+    if(!url) return
+    if (myLeads.includes(cleanUrl)) {
+        console.log("Duplicate not added: " + cleanUrl)
         return
     }
-    myLeads.push(url)
+    myLeads.push(cleanUrl)
     localStorage.setItem("myLeads", JSON.stringify(myLeads))
     render(myLeads)
 }
