@@ -44,7 +44,7 @@ function addLead(url){
     const cleanUrl = normalizeUrl(url)
     if(!url) return
     if (myLeads.includes(cleanUrl)) {
-        console.log("Duplicate not added: " + cleanUrl)
+        console.log("Already saved: " + cleanUrl)
         return
     }
     myLeads.push(cleanUrl)
